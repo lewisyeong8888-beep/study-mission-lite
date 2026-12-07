@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Mission Lite</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="planner">
+      <header class="planner-header">
+        <p class="eyebrow">YOUR STUDY PLANNER</p>
+        <h1>Study Mission Lite</h1>
+        <p class="subtitle">One task at a time. Keep moving forward.</p>
+      </header>
+
+      <form class="task-form" id="task-form">
+        <div class="field task-name-field">
+          <label for="task-name">Task name</label>
+          <input id="task-name" name="taskName" type="text" placeholder="e.g. Review biology notes" autocomplete="off">
+        </div>
+        <div class="field due-date-field">
+          <label for="due-date">Due date</label>
+          <input id="due-date" name="dueDate" type="date">
+        </div>
+        <button type="submit">Add task</button>
+      </form>
+
+      <section class="task-section" aria-labelledby="tasks-heading">
+        <div class="list-header">
+          <h2 id="tasks-heading">Your missions</h2>
+          <p id="completion-count" aria-live="polite">0 of 0 done</p>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>
