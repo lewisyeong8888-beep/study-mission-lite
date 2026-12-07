@@ -8,11 +8,22 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <div class="study-doodles" aria-hidden="true">
+      <span class="doodle doodle-books">📚</span>
+      <span class="doodle doodle-open-book">📖</span>
+      <span class="doodle doodle-pencil">✏️</span>
+      <span class="doodle doodle-notebook">📓</span>
+      <span class="doodle doodle-light">💡</span>
+      <img class="character-art character-art-jonesy" src="assets/jonesy-background.png" alt="">
+    </div>
     <main class="planner">
       <header class="planner-header">
         <p class="eyebrow">YOUR STUDY PLANNER</p>
         <h1>Study Mission Lite</h1>
-        <p class="subtitle">One task at a time. Keep moving forward.</p>
+        <blockquote class="motivational-quote" id="motivational-quote" aria-live="polite">
+          Small steps every day lead to big achievements.
+        </blockquote>
+        <p class="header-progress" id="header-progress" aria-live="polite">0 of 0 missions completed</p>
       </header>
 
       <form class="task-form" id="task-form">
@@ -27,9 +38,32 @@
         <button type="submit">Add task</button>
       </form>
 
+      <section class="calendar-section" aria-labelledby="calendar-heading">
+        <div class="calendar-toolbar">
+          <h2 id="calendar-heading">Calendar</h2>
+          <div class="calendar-month-controls">
+            <button id="previous-month" class="month-button" type="button" aria-label="Previous month">‹</button>
+            <p id="calendar-month" aria-live="polite"></p>
+            <button id="next-month" class="month-button" type="button" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <ol id="calendar-days" class="calendar-days" aria-label="Days in the selected month"></ol>
+      </section>
+
       <section class="task-section" aria-labelledby="tasks-heading">
         <div class="list-header">
           <h2 id="tasks-heading">Your missions</h2>
+          <button id="clear-date-filter" class="clear-date-filter" type="button" hidden>Show all tasks</button>
+          <button id="clear-all-tasks" class="clear-all-tasks" type="button">Clear tasks</button>
           <p id="completion-count" aria-live="polite">0 of 0 done</p>
         </div>
         <ul id="task-list" class="task-list"></ul>
